@@ -1,8 +1,10 @@
-FROM ubuntu:20.04
+FROM ubuntu:22.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update -qy \
- && apt-get upgrade -qy \
+ && apt-get install -qy --no-install-recommends software-properties-common \
+ && add-apt-repository -y universe \
+ && apt-get update -qy \
  && apt-get install -y \
     bridge-utils \
     iproute2 \
@@ -19,8 +21,8 @@ RUN apt-get update -qy \
     dnsmasq \
  && rm -rf /var/lib/apt/lists/*
 
-RUN wget https://go.dev/dl/go1.21.6.linux-amd64.tar.gz
-RUN tar -C /usr/local -xzf go1.21.6.linux-amd64.tar.gz
+RUN wget https://go.dev/dl/go1.25.9.linux-amd64.tar.gz
+RUN tar -C /usr/local -xzf go1.25.9.linux-amd64.tar.gz
 ENV PATH="${PATH}:/usr/local/go/bin"
 
 COPY vm.img /vm.img
